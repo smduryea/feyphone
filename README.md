@@ -20,6 +20,31 @@ You can start editing the page by modifying `app/page.tsx`. The page auto-update
 
 This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
 
+## Testing with Claude Code
+
+The booking tools (list, create, edit and delete bookings) are an MCP server in `mcp/server.mjs`, so Claude Code can book the booth for you. For testers it runs on your own Claude Code and your Pro or Max plan; an API key option comes later.
+
+1. Install Claude Code:
+
+```bash
+curl -fsSL https://claude.ai/install.sh | bash
+```
+
+2. Run `claude` once and sign in with your Claude account.
+3. From this folder, connect the booking tools (they read and write `bookings.db` here, the same file the web app uses):
+
+```bash
+claude mcp add --scope project feyphone -- node mcp/server.mjs
+```
+
+4. Check everything's ready:
+
+```bash
+npm run claude:check
+```
+
+It says what's missing and how to fix it: not installed, not signed in, or tools not connected.
+
 ## Learn More
 
 To learn more about Next.js, take a look at the following resources:
